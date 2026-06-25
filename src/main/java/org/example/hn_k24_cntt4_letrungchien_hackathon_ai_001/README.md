@@ -33,5 +33,86 @@ Hệ thống backend đang gặp sự cố không trả về lỗi HTTP 401 Unau
 3 đưa ra code giải pháp và giải thích tại sao không nên chỉ dùng try catch đơn thuần trong hàm filter
 
 Phần 3:
+nhiêm vụ 2 
+xác đinh các thực thể
+Các thực thể (Entities) cốt lõi của cơ sở dữ liệu cho hệ thống Rikkei Logistics là:
 
+STT	Thực thể	Mô tả
+1	User	Tài khoản đăng nhập của hệ thống
+2	Customer	Thông tin khách hàng
+3	Driver	Thông tin tài xế
+4	Admin	Thông tin quản trị viên/điều phối
+5	Order (DeliveryOrder)	Đơn giao hàng
+1. User
+
+Lưu thông tin đăng nhập.
+
+Thuộc tính:
+
+user_id (PK)
+username
+password
+role
+status
+created_at
+2. Customer
+
+Lưu thông tin khách hàng.
+
+Thuộc tính:
+
+customer_id (PK)
+full_name
+phone
+address
+is_vip
+user_id (FK)
+3. Driver
+
+Lưu thông tin tài xế.
+
+Thuộc tính:
+
+driver_id (PK)
+full_name
+phone
+vehicle_type
+license_plate
+status
+user_id (FK)
+4. Admin
+
+Lưu thông tin nhân viên điều phối/quản trị.
+
+Thuộc tính:
+
+admin_id (PK)
+full_name
+email
+position
+user_id (FK)
+5. DeliveryOrder
+
+Lưu thông tin đơn giao hàng.
+
+Thuộc tính:
+
+order_id (PK)
+pickup_address
+delivery_address
+distance_km
+weight_kg
+distance_fee
+weight_fee
+total_fee
+status
+created_at
+customer_id (FK)
+driver_id (FK)
+Quan hệ giữa các thực thể
+User (1) — (1) Customer
+User (1) — (1) Driver
+User (1) — (1) Admin
+Customer (1) — (N) DeliveryOrder
+Driver (1) — (N) DeliveryOrder
 Nhiệm vụ 3:hãy viết code cho plant UML vẽ sơ đồ erd dựa trên các thực thể trên 
